@@ -24,13 +24,13 @@ def plot_reward_regime(k_range, switch=100, TAU=400, start=0.9, stop=0.1,dpi=100
 	for ki, k in enumerate(k_range):
 		x = np.arange(0,switch*2,1)
 		p_win = logistic(x,k)
-		plt.plot(np.arange(TAU), p_win, 'k', linestyle=style[ki], label=env_order[ki])
-		plt.xlabel("trial", fontsize=16)
-		plt.ylabel("Reward preference", fontsize=16)
-		plt.ylabel(r"$\bar{p}(o=\text{reward})$", fontsize=16)
-
+		plt.plot(np.arange(TAU), p_win, 'k', linestyle=style[ki], label=env_order[ki].replace("_", " "))
+		plt.xlabel("trial", fontsize=14)
+		plt.ylabel("Reward preference", fontsize=14)
+		plt.ylabel(r"$\bar{p}(o=\text{reward})$", fontsize=14)
+		# plt.legend(bbox_to_anchor(1,1))
 		plt.ylim([-0.1,1.1])
-		plt.legend(bbox_to_anchor=(1,0.7))
+		plt.legend(loc=(0.01,0.22), handlelength=1.5, fontsize=10.5, frameon=False)
 
 
 def run_simulation(h=1000,
@@ -56,6 +56,7 @@ def run_simulation(h=1000,
                    prior_color_cue = None,
                    color_cue_context_mapping = None,
                    bias = 0,
+                   dec_temp = 1,
                    **pars):
 
     npi = na**(T-1)
@@ -71,7 +72,7 @@ def run_simulation(h=1000,
     lambda_H = np.ones([nr,ns]) + bias
     lambda_H[-1,-1] = 100
     counts_prior_rewards = np.stack([lambda_H for i in range(nc)],axis=-1)
-    counts_prior_rewards += np.random.uniform(low=0,high=0.2, size = counts_prior_rewards.shape)
+    # counts_prior_rewards += np.random.uniform(low=0,high=0.2, size = counts_prior_rewards.shape)
 	
     prior_rewards = counts_prior_rewards / counts_prior_rewards.sum(axis=0)
 
@@ -125,7 +126,7 @@ def run_simulation(h=1000,
                   habit_exception=habit_exception,
                   learn_cues=learn_cues,
                   prior_color_cue=prior_color_cue,
-                  dec_temp = pars["dec_temp"])
+                  dec_temp = dec_temp)
 
     world = World(agent, env)
     world.agent.context_volatility = context_volatility
