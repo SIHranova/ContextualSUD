@@ -56,6 +56,7 @@ def run_simulation(h=1000,
                    prior_color_cue = None,
                    color_cue_context_mapping = None,
                    bias = 0,
+                   dec_temp = 1,
                    **pars):
 
     npi = na**(T-1)
@@ -125,7 +126,7 @@ def run_simulation(h=1000,
                   habit_exception=habit_exception,
                   learn_cues=learn_cues,
                   prior_color_cue=prior_color_cue,
-                  dec_temp = pars["dec_temp"])
+                  dec_temp = dec_temp)
 
     world = World(agent, env)
     world.agent.context_volatility = context_volatility
