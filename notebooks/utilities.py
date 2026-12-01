@@ -16,7 +16,7 @@ np.seterr(over='ignore', invalid='ignore')
 
 def plot_reward_regime(k_range, switch=100, TAU=400, start=0.9, stop=0.1,dpi=100, env_order=["low_certainty", "high_certainty"]):
 
-# 	# function that ranges between start and stop decays with a varying rate k
+  	# function that ranges between start and stop decays with a varying rate k
 	logistic = lambda x, k: stop - (start-stop) / (np.exp(switch*k) - 1) + (np.exp(switch*k) + 1) / (np.exp(switch*k) - 1)*(start-stop)/(1+np.exp(k*(x-switch)))
 	fig = plt.figure(figsize=(3.5,3),dpi=dpi)
 	style = ['solid','dashed']
@@ -35,6 +35,7 @@ def plot_reward_regime(k_range, switch=100, TAU=400, start=0.9, stop=0.1,dpi=100
 		ax.legend(handles=hs, labels=[l.replace(" ", "\n") for l in ls], loc=(1.05,0.4))
 
 	return fig
+
 
 def run_simulation(h=1000,
                    na=3,
@@ -75,7 +76,7 @@ def run_simulation(h=1000,
     lambda_H = np.ones([nr,ns]) + bias
     lambda_H[-1,-1] = 100
     counts_prior_rewards = np.stack([lambda_H for i in range(nc)],axis=-1)
-    # counts_prior_rewards += np.random.uniform(low=0,high=0.2, size = counts_prior_rewards.shape)
+    counts_prior_rewards += np.random.uniform(low=0,high=0.2, size = counts_prior_rewards.shape)
 	
     prior_rewards = counts_prior_rewards / counts_prior_rewards.sum(axis=0)
 
