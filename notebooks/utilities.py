@@ -18,7 +18,7 @@ def plot_reward_regime(k_range, switch=100, TAU=400, start=0.9, stop=0.1,dpi=100
 
 # 	# function that ranges between start and stop decays with a varying rate k
 	logistic = lambda x, k: stop - (start-stop) / (np.exp(switch*k) - 1) + (np.exp(switch*k) + 1) / (np.exp(switch*k) - 1)*(start-stop)/(1+np.exp(k*(x-switch)))
-	plt.figure(figsize=(4,3),dpi=dpi)
+	fig = plt.figure(figsize=(3.5,3),dpi=dpi)
 	style = ['solid','dashed']
 
 	for ki, k in enumerate(k_range):
@@ -27,11 +27,14 @@ def plot_reward_regime(k_range, switch=100, TAU=400, start=0.9, stop=0.1,dpi=100
 		plt.plot(np.arange(TAU), p_win, 'k', linestyle=style[ki], label=env_order[ki].replace("_", " "))
 		plt.xlabel("trial", fontsize=14)
 		plt.ylabel("Reward preference", fontsize=14)
-		plt.ylabel(r"$\bar{p}(o=\text{reward})$", fontsize=14)
+		plt.ylabel(r"$\bar{p}(r=\text{reward})$", fontsize=14)
 		# plt.legend(bbox_to_anchor(1,1))
 		plt.ylim([-0.1,1.1])
-		plt.legend(loc=(0.01,0.22), handlelength=1.5, fontsize=10.5, frameon=False)
+		ax = plt.gca()
+		hs, ls = ax.get_legend_handles_labels()
+		ax.legend(handles=hs, labels=[l.replace(" ", "\n") for l in ls], loc=(1.05,0.4))
 
+	return fig
 
 def run_simulation(h=1000,
                    na=3,
