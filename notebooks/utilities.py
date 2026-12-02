@@ -13,21 +13,48 @@ np.seterr(divide='ignore', invalid='ignore')
 np.seterr(over='ignore', invalid='ignore')
 
 
+def default_plotting_styles():
+	plt.rcParams.update({
+		# Typography
+		"font.family": "Arial",
+		"font.size": 10,
+		"figure.titlesize": 11,     # fig.suptitle()
+		"axes.titlesize": 11,       # ax.set_title()
+		"axes.labelsize": 10,
+		"xtick.labelsize": 8,
+		"ytick.labelsize": 8,
+		"legend.fontsize": 9,
+		"legend.title_fontsize": 9,
+		# Layout and export
+		"figure.figsize": (2.3, 2),   # Inches, at the PLOS PDF text-column width
+		"savefig.dpi": 600,
+	})
+
+	custom_thresholds = [
+		# [0.0001, '****'],  # p <= 0.0001 gets 4 stars
+		[0.001,  '***'],   # 0.0001 < p <= 0.001 gets 3 stars
+		[0.01,   '**'],    # 0.001 < p <= 0.01 gets 2 stars
+		[0.05,   '*'],     # 0.01 < p <= 0.05 gets 1 star
+		[1,      'ns']     # p > 0.05 gets 'ns' (not significant)
+	]
+
+	return custom_thresholds
+
 
 def plot_reward_regime(k_range, switch=100, TAU=400, start=0.9, stop=0.1,dpi=100, env_order=["low_certainty", "high_certainty"]):
 
   	# function that ranges between start and stop decays with a varying rate k
 	logistic = lambda x, k: stop - (start-stop) / (np.exp(switch*k) - 1) + (np.exp(switch*k) + 1) / (np.exp(switch*k) - 1)*(start-stop)/(1+np.exp(k*(x-switch)))
-	fig = plt.figure(figsize=(3.5,3),dpi=dpi)
+	fig = plt.figure()
 	style = ['solid','dashed']
 
 	for ki, k in enumerate(k_range):
 		x = np.arange(0,switch*2,1)
 		p_win = logistic(x,k)
 		plt.plot(np.arange(TAU), p_win, 'k', linestyle=style[ki], label=env_order[ki].replace("_", " "))
-		plt.xlabel("trial", fontsize=14)
-		plt.ylabel("Reward preference", fontsize=14)
-		plt.ylabel(r"$\bar{p}(r=\text{reward})$", fontsize=14)
+		plt.xlabel("trial")
+		plt.ylabel("Reward preference")
+		plt.ylabel(r"$\bar{p}(r=\text{reward})$")
 		# plt.legend(bbox_to_anchor(1,1))
 		plt.ylim([-0.1,1.1])
 		ax = plt.gca()
